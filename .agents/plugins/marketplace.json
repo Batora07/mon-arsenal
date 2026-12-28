@@ -1,0 +1,20 @@
+{
+  "name": "mes-plugins",
+  "interface": {
+    "displayName": "Mes plugins — Batora"
+  },
+  "plugins": [
+    {
+      "name": "mon-arsenal",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

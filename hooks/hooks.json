@@ -1,0 +1,60 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/notification.cjs\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "Le juge vérifie...",
+            "command": "node \"${PLUGIN_ROOT}/hooks/juge.cjs\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(Write|Edit|mcp__filesystem__write_file|mcp__filesystem__edit_file)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/check-env.cjs\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit )",
+            "statusMessage": "Inspection pré-commit...",
+            "command": "m=$(git grep --no-index --exclude-standard -lIE 'TODO|FIXME' -- '*.js' '*.jsx' '*.ts' '*.tsx' '*.sql' ':!.claude' ':!.codex' ':!mon-arsenal' ':!**/secrets/**' ':!**/.env.*'); case $? in 1) exit 0;; 0) printf 'Commit refusé, marqueurs dans %s\\n' \"$m\" >&2;; *) echo 'Inspection impossible' >&2;; esac; exit 2"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/format.cjs\"",
+            "statusMessage": "Prettier reformate..."
+          }
+        ]
+      }
+    ]
+  }
+}

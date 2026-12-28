@@ -1,0 +1,10 @@
+{
+  "name": "mon-arsenal",
+  "version": "1.0.0",
+  "description": "Recettes de développement, agents de revue et hooks de contrôle pour Codex.",
+  "author": {
+    "name": "Batora"
+  },
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json"
+}

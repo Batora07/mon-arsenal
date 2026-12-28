@@ -1,0 +1,5 @@
+interface:
+  display_name: "Créer une migration"
+  short_description: "Générer une migration PostgreSQL sans l’appliquer"
+policy:
+  allow_implicit_invocation: false
